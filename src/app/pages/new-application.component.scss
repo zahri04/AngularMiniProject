@@ -1,0 +1,15 @@
+.form-section {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+mat-card {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 24px;
+}

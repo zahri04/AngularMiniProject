@@ -1,59 +1,50 @@
 # AngularTpProject
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+A simple Angular application for managing loan applications (dossiers), including login and signup pages.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- User authentication (mocked login/signup)
+- Dashboard listing all loan applications (dossiers)
+- Create a new loan application
+- View detailed information for each application
+- Sidebar navigation
+- Settings page
+- Mock data for demonstration
 
-```bash
-ng serve
-```
+## Pages
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Login**: `/login` — User login form
+- **Signup**: `/signup` — User registration form
+- **Dashboard**: `/dashboard` — List of all dossiers
+- **New Application**: `/new-application` — Create a new loan application
+- **Application Details**: `/application/:id` — View details of a specific application
+- **Settings**: `/settings` — Application settings
 
-## Code scaffolding
+## How to Run
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Start the development server:
+   ```bash
+   ng serve
+   ```
+3. Open your browser at [http://localhost:4200](http://localhost:4200)
 
-```bash
-ng generate component component-name
-```
+## Project Structure
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- `src/app/pages/` — All main pages/components (login, signup, dashboard, etc.)
+- `src/app/layout/` — Layout components (sidebar, header, main layout)
+- `src/app/models/` — TypeScript interfaces and enums for data models
+- `src/app/services/` — Services for data management (mocked with localStorage)
 
-```bash
-ng generate --help
-```
+## Notes
+- This project uses Angular standalone components and Angular Material for UI.
+- Authentication is mocked for demonstration; no backend is used.
+- All data is stored in browser localStorage.
 
-## Building
+---
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Feel free to customize and extend the app for your needs!

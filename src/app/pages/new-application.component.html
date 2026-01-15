@@ -1,0 +1,62 @@
+<mat-card>
+  <form [formGroup]="form">
+    <h2>Nouvelle demande de crédit</h2>
+    <div class="form-section">
+      <mat-form-field appearance="outline">
+        <mat-label>Prénom</mat-label>
+        <input matInput formControlName="firstName">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Nom</mat-label>
+        <input matInput formControlName="lastName">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>CIN</mat-label>
+        <input matInput formControlName="cin">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Téléphone</mat-label>
+        <input matInput formControlName="phone">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email">
+      </mat-form-field>
+    </div>
+    <div class="form-section">
+      <mat-form-field appearance="outline">
+        <mat-label>Revenu mensuel</mat-label>
+        <input matInput type="number" formControlName="monthlyIncome">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Charges mensuelles</mat-label>
+        <input matInput type="number" formControlName="monthlyCharges">
+      </mat-form-field>
+    </div>
+    <div class="form-section">
+      <mat-form-field appearance="outline">
+        <mat-label>Prix du bien</mat-label>
+        <input matInput type="number" formControlName="propertyPrice">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Apport personnel</mat-label>
+        <input matInput type="number" formControlName="downPayment">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Durée (années)</mat-label>
+        <input matInput type="number" formControlName="durationYears">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Type de bien</mat-label>
+        <mat-select formControlName="propertyType">
+          <mat-option value="Appartement">Appartement</mat-option>
+          <mat-option value="House">Maison</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="actions">
+      <button mat-raised-button color="primary" (click)="saveDraft()" [disabled]="form.invalid">Enregistrer le brouillon</button>
+      <button mat-raised-button color="accent" (click)="submit()" [disabled]="form.invalid">Soumettre</button>
+    </div>
+  </form>
+</mat-card>

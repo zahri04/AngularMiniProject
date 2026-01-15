@@ -1,0 +1,41 @@
+<h2>Détails de la demande</h2>
+<ng-container *ngIf="application; else notFound">
+	<mat-card>
+		<h3>Référence: {{ application.reference }}</h3>
+		<p><strong>Date de création:</strong> {{ application.createdAt | date:'mediumDate' }}</p>
+		<h4>Demandeur</h4>
+		<ul>
+			<li>Nom: {{ application.applicant.lastName }}</li>
+			<li>Prénom: {{ application.applicant.firstName }}</li>
+			<li>CIN: {{ application.applicant.cin }}</li>
+			<li>Téléphone: {{ application.applicant.phone }}</li>
+			<li>Email: {{ application.applicant.email }}</li>
+			<li>Revenu mensuel: {{ application.applicant.monthlyIncome }} MAD</li>
+			<li>Charges mensuelles: {{ application.applicant.monthlyCharges }} MAD</li>
+		</ul>
+		<h4>Crédit</h4>
+		<ul>
+			<li>Prix du bien: {{ application.loanDetails.propertyPrice }} MAD</li>
+			<li>Apport personnel: {{ application.loanDetails.downPayment }} MAD</li>
+			<li>Durée: {{ application.loanDetails.durationYears }} ans</li>
+			<li>Type de bien: {{ application.loanDetails.propertyType }}</li>
+		</ul>
+		<h4>Status</h4>
+		<mat-form-field appearance="outline">
+			<mat-label>Changer le statut</mat-label>
+			<mat-select [value]="application.status" (selectionChange)="updateStatus($event.value)">
+				<mat-option *ngFor="let s of statuses" [value]="s">{{ s }}</mat-option>
+			</mat-select>
+		</mat-form-field>
+		<p>Status actuel : <strong>{{ application.status }}</strong></p>
+		<h4>Historique des statuts</h4>
+		<ul>
+			<li *ngFor="let h of application.statusHistory">
+				{{ h.date | date:'short' }} : {{ h.oldStatus }} → {{ h.newStatus }} ({{ h.actor }})
+			</li>
+		</ul>
+	</mat-card>
+</ng-container>
+<ng-template #notFound>
+	<p>Aucune demande trouvée pour cet identifiant.</p>
+</ng-template>

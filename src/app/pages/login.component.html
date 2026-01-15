@@ -1,0 +1,22 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <h2>Connexion</h2>
+    <form [formGroup]="form" (ngSubmit)="login()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" autocomplete="username">
+        <mat-icon matSuffix>mail</mat-icon>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput [type]="hide ? 'password' : 'text'" formControlName="password" autocomplete="current-password">
+        <button mat-icon-button matSuffix type="button" (click)="hide = !hide">
+          <mat-icon>{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </mat-form-field>
+      <button mat-raised-button color="primary" class="full-width" type="submit" [disabled]="form.invalid">Se connecter</button>
+      <div *ngIf="errorMsg" class="error-msg">{{ errorMsg }}</div>
+      <p class="signup-link">Pas de compte ? <a routerLink="/signup">Créer un compte</a></p>
+    </form>
+  </mat-card>
+</div>
