@@ -19,7 +19,6 @@ A simple Angular application for managing loan applications (dossiers), includin
 - **Dashboard**: `/dashboard` — List of all dossiers
 - **New Application**: `/new-application` — Create a new loan application
 - **Application Details**: `/application/:id` — View details of a specific application
-- **Settings**: `/settings` — Application settings
 
 ## How to Run
 
